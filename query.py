@@ -6,7 +6,7 @@ def insert_from_data(filename):
   with psycopg.connect("dbname=kitchen_sink user=uq8273") as conn:
     with conn.cursor() as cur:
       for aRecipe in recipes:
-        cur.execute("INSERT INTO recipe_col(recipes, user_id) VALUES(ROW(%s, %s, %s, %s), 1)", (aRecipe.category, aRecipe.name, aRecipe.ingredients, aRecipe.steps)) 
+        cur.execute("INSERT INTO recipe_col(recipes, user_id) VALUES(ROW(%s, %s, %s, %s), 1)", (aRecipe["category"], aRecipe["name"], aRecipe["ingredients"], aRecipe["steps"])) 
 
       conn.commit()
 
